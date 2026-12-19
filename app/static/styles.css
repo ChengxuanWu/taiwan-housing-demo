@@ -742,13 +742,23 @@ textarea:focus, input:focus, select:focus {
 }
 
 #dify-chatbot-bubble-button {
+  position: fixed !important;
+  right: 1.5rem !important;
+  bottom: 1.5rem !important;
+  z-index: 9999 !important;
   background-color: var(--teal-dark) !important;
   box-shadow: 0 6px 18px rgba(12, 74, 90, 0.35) !important;
 }
 
 #dify-chatbot-bubble-window {
-  width: 26rem !important;
-  height: 42rem !important;
+  position: fixed !important;
+  right: 1.5rem !important;
+  bottom: 5.25rem !important;
+  top: auto !important;
+  left: auto !important;
+  z-index: 9999 !important;
+  width: min(26rem, calc(100vw - 2rem)) !important;
+  height: min(40rem, calc(100vh - 7rem)) !important;
 }
 
 .gate-summary {
