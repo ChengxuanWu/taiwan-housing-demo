@@ -22,6 +22,9 @@ def main() -> None:
             continue
         url = res.get("url") or res.get("download_url") or res.get("source_url")
         dst = OUT_DIR / res["local_file"]
+        if dst.is_file() and dst.stat().st_size > 1000:
+            print(f"Already bundled {rkey} -> {dst.name} ({dst.stat().st_size:,} bytes)")
+            continue
         if not url:
             continue
         print(f"Downloading {rkey} -> {dst.name} ...")
