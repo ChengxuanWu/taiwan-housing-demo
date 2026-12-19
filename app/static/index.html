@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>臺灣住宅公開成交比較系統</title>
+  <link rel="stylesheet" href="/static/styles.css?v=20261219dify" />
+</head>
+<body>
+  <div class="top-accent"></div>
+  <header class="site-header">
+    <div class="header-inner">
+      <div>
+        <div class="eyebrow">臺中市公開實價登錄查詢與比較</div>
+        <h1>住宅比較 Dashboard：數字有來源、沒資料不亂猜</h1>
+      </div>
+      <div class="header-controls">
+        <span id="mode-badge" class="badge badge-teal">僅供歷史參考（非估價）</span>
+        <span id="snapshot-badge" class="badge badge-muted">資料檢查中…</span>
+        <div class="view-toggle" role="group" aria-label="切換檢視模式">
+          <button type="button" class="toggle-btn active" data-view="buyer">精簡比較</button>
+          <button type="button" class="toggle-btn" data-view="analyst">詳細篩選過程</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="dashboard-grid">
+    <!-- Left Column: Query & Structured Filters -->
+    <section class="card panel-left" aria-label="查詢條件">
+      <div class="card-header">
+        <h2>輸入想比較的條件</h2>
+      </div>
+      <form id="compare-form" novalidate>
+        <label class="field-label" for="query-text">用白話文輸入（系統只抓取您明確寫出的條件，不會自行猜測）</label>
+        <textarea
+          id="query-text"
+          rows="2"
+          placeholder="例：比較北屯與西屯三房住宅大樓，含車位，90-150平方公尺，預算1,500萬"
+        ></textarea>
+        <div class="inline-actions">
+          <button type="button" id="btn-parse" class="btn btn-secondary btn-sm">自動辨識填入</button>
+          <button type="button" id="btn-demo" class="btn btn-ghost btn-sm" title="快速填入北屯與西屯三房的示範條件">填入範例條件</button>
+        </div>
+
+        <hr class="divider" />
+
+        <div class="form-row">
+          <label for="release-key">資料期別</label>
+          <select id="release-key"><option value="115q3">115 年 Q3（預設）</option></select>
+        </div>
+        <div class="form-two-col">
+          <div class="form-cell">
+            <label for="district-a">地區 A</label>
+            <select id="district-a"><option value="">— 請選擇 —</option></select>
+          </div>
+          <div class="form-cell">
+            <label for="district-b">地區 B</label>
+            <select id="district-b"><option value="">— 請選擇 —</option></select>
+          </div>
+        </div>
+        <div class="form-two-col">
+          <div class="form-cell">
+            <label for="building-type">建物型態</label>
+            <select id="building-type"><option value="">— 請選擇 —</option></select>
+          </div>
+          <div class="form-cell">
+            <label for="rooms">房數</label>
+            <input id="rooms" type="number" min="0" max="20" step="1" placeholder="例：3" />
+          </div>
+        </div>
+        <div class="form-two-col">
+          <div class="form-cell">
+            <label for="parking">車位條件</label>
+            <select id="parking"><option value="">— 請選擇 —</option></select>
+          </div>
+          <div class="form-cell">
+            <label for="budget-ntd">預算上限（元）</label>
+            <input id="budget-ntd" type="number" min="1" step="100000" placeholder="15000000" />
+          </div>
+        </div>
+        <div class="form-row area-row">
+          <label>登記面積 (m²)</label>
+          <div class="area-inputs">
+            <input id="area-min" type="number" min="1" step="1" placeholder="下限 90" />
+            <span>–</span>
+            <input id="area-max" type="number" min="1" step="1" placeholder="上限 150" />
+          </div>
+        </div>
+
+        <p id="preset-note" class="hint-text hidden">
+          註：以上為方便試用的範例條件（北屯 vs 西屯三房大樓），僅在您點擊後填入，不代表系統猜測您的需求。
+        </p>
+
+        <div class="submit-actions">
+          <button type="submit" id="btn-submit" class="btn btn-primary">開始比較</button>
+          <button type="button" id="btn-reset" class="btn btn-ghost">清除</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Right Area: Center + Optional + Bottom Strips -->
+    <div class="panel-main">
+      <div class="top-row">
+        <!-- Center Column: Comparison Results -->
+        <section class="card panel-center" aria-live="polite">
+          <div class="card-header row-between">
+            <h2 id="result-heading">比較結果｜歷史成交統計</h2>
+            <span id="status-pill" class="pill hidden"></span>
+          </div>
+          <div id="result-body" class="result-body">
+            <div class="empty-state">
+              <p class="empty-title">尚未開始查詢</p>
+              <p class="empty-sub">請在左側輸入條件，或點擊「填入範例條件」後按「開始比較」。所有數字皆由程式直接依官方資料統計，查詢前不會預設任何價格。</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Right Column: GIS Map + Gated Optional Placeholders -->
+        <aside class="panel-right">
+          <section id="gis-card" class="card card-placeholder">
+            <div class="row-between">
+              <h3>臺中各區地圖</h3>
+              <div id="gis-zoom-toggle" class="view-toggle view-toggle-sm hidden" role="group" aria-label="地圖縮放">
+                <button type="button" class="toggle-btn active" data-zoom="urban">市區</button>
+                <button type="button" class="toggle-btn" data-zoom="full">全臺中</button>
+              </div>
+            </div>
+            <div id="gis-layer-row" class="gis-layer-row hidden">
+              <span class="gis-layer-label">著色圖層：</span>
+              <div id="gis-layer-toggle" class="view-toggle view-toggle-sm" role="group" aria-label="地圖著色圖層">
+                <button type="button" class="toggle-btn active" data-layer="price">房價</button>
+                <button type="button" class="toggle-btn" data-layer="hospital">醫院</button>
+                <button type="button" class="toggle-btn" data-layer="school">學校</button>
+              </div>
+            </div>
+            <span id="gis-badge" class="badge badge-muted">尚未開放</span>
+            <div id="gis-map-wrap" class="gis-map-wrap hidden">
+              <svg id="gis-svg" class="gis-svg" role="img" aria-label="臺中市 29 個行政區互動地圖"></svg>
+              <div id="gis-tooltip" class="gis-tooltip hidden"></div>
+            </div>
+            <div id="gis-legend" class="gis-legend hidden"></div>
+            <div id="gis-context-info" class="gis-context-info hidden"></div>
+            <p id="gis-reason" class="placeholder-text">目前僅顯示行政區範圍，不含精確門牌位置。</p>
+          </section>
+        </aside>
+      </div>
+
+      <!-- Mid Row: XAI Pilot Estimator + Official RAG Reference side-by-side -->
+      <div class="mid-row">
+        <section id="xai-card" class="card card-placeholder">
+          <div class="row-between">
+            <h3>AI 房價預估與原因分析</h3>
+            <button type="button" id="btn-xai-sync" class="btn btn-ghost btn-xs hidden" title="將左側查詢條件自動帶入此區">帶入左側條件</button>
+          </div>
+          <span id="xai-badge" class="badge badge-muted">載入中…</span>
+          <div id="xai-panel" class="xai-panel hidden">
+            <form id="xai-form" class="xai-form" novalidate>
+              <div class="xai-grid">
+                <label>行政區
+                  <select id="xai-district"></select>
+                </label>
+                <label>建物型態
+                  <select id="xai-btype">
+                    <option value="住宅大樓">住宅大樓</option>
+                    <option value="華廈">華廈</option>
+                    <option value="公寓">公寓</option>
+                    <option value="透天厝">透天厝</option>
+                  </select>
+                </label>
+                <label>建物坪數
+                  <input id="xai-area" type="number" min="3" max="300" step="0.5" value="38" />
+                </label>
+                <label>屋齡 (年)
+                  <input id="xai-age" type="number" min="0" max="100" step="1" value="12" />
+                </label>
+                <label>房 / 衛
+                  <div class="xai-pair">
+                    <input id="xai-rooms" type="number" min="0" max="20" value="3" aria-label="房數" />
+                    <span>/</span>
+                    <input id="xai-baths" type="number" min="0" max="10" value="2" aria-label="衛浴數" />
+                  </div>
+                </label>
+                <label>樓層 / 總樓層
+                  <div class="xai-pair">
+                    <input id="xai-floor" type="number" min="1" max="80" value="8" aria-label="所在樓層" />
+                    <span>/</span>
+                    <input id="xai-total-floors" type="number" min="1" max="80" value="15" aria-label="總樓層" />
+                  </div>
+                </label>
+              </div>
+              <div class="xai-road-row">
+                <label for="xai-road">路段（選填，僅取 30 號區間／路段中心，不存單一門牌）</label>
+                <input id="xai-road" type="text" placeholder="例：文心路四段、文心南路、公益路二段（留空則用行政區中心）" value="文心路四段" />
+              </div>
+              <div class="xai-check-row">
+                <label class="xai-check"><input id="xai-parking" type="checkbox" checked /> 含車位</label>
+                <button type="submit" id="btn-xai-run" class="btn btn-primary btn-sm">試算估價與 AI 拆解</button>
+              </div>
+            </form>
+            <div id="xai-result" class="xai-result hidden"></div>
+            <div id="xai-benchmark" class="xai-benchmark"></div>
+            <p id="xai-disclaimer" class="rag-notice"></p>
+          </div>
+          <p id="xai-reason" class="placeholder-text">正在檢查前導模型狀態…</p>
+        </section>
+
+        <section id="rag-card" class="card card-placeholder">
+          <h3>官方名詞與規則說明</h3>
+          <span id="rag-badge" class="badge badge-muted">尚未連接</span>
+          <div id="rag-panel" class="rag-panel hidden">
+            <div class="rag-controls">
+              <select id="rag-source" aria-label="選擇官方文件"></select>
+              <select id="rag-passage" aria-label="選擇章節段落"></select>
+              <div class="rag-date-row">
+                <label for="rag-as-of">查詢基準日期</label>
+                <input id="rag-as-of" type="date" value="2026-12-18" />
+              </div>
+            </div>
+            <div id="rag-output" class="rag-box hidden"></div>
+            <p class="rag-notice">此處為官方網頁原文摘錄，尚待團隊人工複核，僅供閱讀參考，不構成法律或投資建議。</p>
+          </div>
+          <p id="rag-reason" class="placeholder-text">尚未載入官方說明文件。</p>
+        </section>
+      </div>
+
+      <!-- Bottom Row: Provenance & Limitations side-by-side -->
+      <div class="bottom-row">
+        <section class="card panel-provenance">
+          <h3>資料來源與準確性確認</h3>
+          <div id="gate-summary" class="gate-summary hidden"></div>
+          <div id="provenance-body" class="provenance-text">
+            臺中市政府住宅交易公開資料（115 年第 3 季）｜依政府資料開放授權條款－第 1 版使用｜僅反映已揭露案件，非全區行情。
+          </div>
+        </section>
+
+        <section class="card panel-limitations">
+          <h3>分析限制</h3>
+          <ul id="limitations-list" class="limitations-list"></ul>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <span>資料來源：臺中市政府實價登錄公開資料 · 所有數字由程式直接統計 · 不提供投資或買賣建議</span>
+    <span id="footer-trace">查詢編號：—</span>
+  </footer>
+
+  <script src="/static/app.js?v=20261219dify"></script>
+</body>
+</html>

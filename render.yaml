@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: taiwan-housing-demo
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: THIA_DIFY_BASE_URL
+        value: https://udify.app
+      - key: THIA_DIFY_CHATBOT_TOKEN
+        sync: false

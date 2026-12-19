@@ -1,0 +1,340 @@
+{
+  "evidence_date": "2026-12-18",
+  "gate": "G5 — GIS (Phase 1.5: District-Level Context)",
+  "privacy_note": "Pure aggregate counts per Taichung district (29 districts). Zero individual institution names, addresses, or coordinates are included.",
+  "evidence_status": "VERIFIED",
+  "sources": [
+    {
+      "field": "medical_center",
+      "title": "健保特約醫事機構-醫學中心",
+      "url": "https://info.nhi.gov.tw/api/iode0000s01/Dataset?rId=A21030000I-D21001-003",
+      "local_file": "data/raw/gis/nhi-A21030000I-D21001-003.csv",
+      "bytes": 41773,
+      "sha256": "0e9eb807f78575b38769d0b56477518dd1304ac219b604b7e64f180e2f57437a",
+      "stats": {
+        "national_rows": 29,
+        "taichung_total": 4,
+        "excluded_closed": 0,
+        "unmatched_district": 0,
+        "counted_active": 4
+      }
+    },
+    {
+      "field": "regional_hospital",
+      "title": "健保特約醫事機構-區域醫院",
+      "url": "https://info.nhi.gov.tw/api/iode0000s01/Dataset?rId=A21030000I-D21002-005",
+      "local_file": "data/raw/gis/nhi-A21030000I-D21002-005.csv",
+      "bytes": 111701,
+      "sha256": "a375f9620eae11bd790471f882441a1a20a51b6121e17f128aed903cd96384c1",
+      "stats": {
+        "national_rows": 86,
+        "taichung_total": 12,
+        "excluded_closed": 0,
+        "unmatched_district": 0,
+        "counted_active": 12
+      }
+    },
+    {
+      "field": "district_hospital",
+      "title": "健保特約醫事機構-地區醫院",
+      "url": "https://info.nhi.gov.tw/api/iode0000s01/Dataset?rId=A21030000I-D21003-003",
+      "local_file": "data/raw/gis/nhi-A21030000I-D21003-003.csv",
+      "bytes": 317102,
+      "sha256": "330984f3015d41d89efe21632c1ff221a81ec8fdc2affd5f0a511f507f7da349",
+      "stats": {
+        "national_rows": 375,
+        "taichung_total": 53,
+        "excluded_closed": 5,
+        "unmatched_district": 0,
+        "counted_active": 48
+      }
+    },
+    {
+      "field": "elementary_school",
+      "title": "國民小學名錄",
+      "url": "https://data.gov.tw/dataset/6087",
+      "local_file": "data/raw/gis/moe-6087-elementary.csv",
+      "bytes": 356230,
+      "sha256": "3c261c4485feecce0ca281ebf7fb581611b8968876fb5f6b52d19bfa877ad350",
+      "stats": {
+        "total_rows": 2609,
+        "latest_school_year": 115,
+        "taichung_latest_rows": 242,
+        "unmatched_district": 0,
+        "counted": 242
+      }
+    },
+    {
+      "field": "junior_high_school",
+      "title": "國民中學名錄",
+      "url": "https://data.gov.tw/dataset/6088",
+      "local_file": "data/raw/gis/moe-6088-junior-high.csv",
+      "bytes": 1208247,
+      "sha256": "860eae1b6f93b5ed7353aa787d0f7668a77a4c5a3eb86513f8b8c312aeebadc3",
+      "stats": {
+        "total_rows": 8875,
+        "latest_school_year": 115,
+        "taichung_latest_rows": 74,
+        "unmatched_district": 0,
+        "counted": 74
+      }
+    },
+    {
+      "field": "senior_high_school",
+      "title": "一般高級中等學校名錄",
+      "url": "https://data.gov.tw/dataset/6089",
+      "local_file": "data/raw/gis/moe-6089-senior-high.csv",
+      "bytes": 70257,
+      "sha256": "826979ec988a0a941c6a71d3570c3b7efe16fea7b03e7a9dcb2ea8090eba7ca1",
+      "stats": {
+        "total_rows": 507,
+        "latest_school_year": 115,
+        "taichung_latest_rows": 53,
+        "unmatched_district": 0,
+        "counted": 53
+      }
+    }
+  ],
+  "totals": {
+    "medical_center": 4,
+    "regional_hospital": 12,
+    "district_hospital": 48,
+    "elementary_school": 242,
+    "junior_high_school": 74,
+    "senior_high_school": 53
+  },
+  "districts": {
+    "中區": {
+      "medical_center": 0,
+      "regional_hospital": 1,
+      "district_hospital": 2,
+      "elementary_school": 1,
+      "junior_high_school": 0,
+      "senior_high_school": 0
+    },
+    "東區": {
+      "medical_center": 0,
+      "regional_hospital": 0,
+      "district_hospital": 3,
+      "elementary_school": 6,
+      "junior_high_school": 2,
+      "senior_high_school": 2
+    },
+    "南區": {
+      "medical_center": 1,
+      "regional_hospital": 0,
+      "district_hospital": 3,
+      "elementary_school": 5,
+      "junior_high_school": 2,
+      "senior_high_school": 2
+    },
+    "西區": {
+      "medical_center": 0,
+      "regional_hospital": 1,
+      "district_hospital": 2,
+      "elementary_school": 6,
+      "junior_high_school": 3,
+      "senior_high_school": 2
+    },
+    "北區": {
+      "medical_center": 2,
+      "regional_hospital": 0,
+      "district_hospital": 5,
+      "elementary_school": 9,
+      "junior_high_school": 3,
+      "senior_high_school": 4
+    },
+    "北屯區": {
+      "medical_center": 0,
+      "regional_hospital": 0,
+      "district_hospital": 6,
+      "elementary_school": 21,
+      "junior_high_school": 7,
+      "senior_high_school": 4
+    },
+    "西屯區": {
+      "medical_center": 1,
+      "regional_hospital": 1,
+      "district_hospital": 1,
+      "elementary_school": 15,
+      "junior_high_school": 6,
+      "senior_high_school": 4
+    },
+    "南屯區": {
+      "medical_center": 0,
+      "regional_hospital": 1,
+      "district_hospital": 2,
+      "elementary_school": 10,
+      "junior_high_school": 5,
+      "senior_high_school": 2
+    },
+    "太平區": {
+      "medical_center": 0,
+      "regional_hospital": 1,
+      "district_hospital": 3,
+      "elementary_school": 15,
+      "junior_high_school": 3,
+      "senior_high_school": 4
+    },
+    "大里區": {
+      "medical_center": 0,
+      "regional_hospital": 1,
+      "district_hospital": 2,
+      "elementary_school": 12,
+      "junior_high_school": 5,
+      "senior_high_school": 5
+    },
+    "霧峰區": {
+      "medical_center": 0,
+      "regional_hospital": 1,
+      "district_hospital": 1,
+      "elementary_school": 11,
+      "junior_high_school": 2,
+      "senior_high_school": 2
+    },
+    "烏日區": {
+      "medical_center": 0,
+      "regional_hospital": 0,
+      "district_hospital": 2,
+      "elementary_school": 8,
+      "junior_high_school": 3,
+      "senior_high_school": 2
+    },
+    "豐原區": {
+      "medical_center": 0,
+      "regional_hospital": 1,
+      "district_hospital": 7,
+      "elementary_school": 10,
+      "junior_high_school": 4,
+      "senior_high_school": 2
+    },
+    "后里區": {
+      "medical_center": 0,
+      "regional_hospital": 0,
+      "district_hospital": 0,
+      "elementary_school": 6,
+      "junior_high_school": 1,
+      "senior_high_school": 1
+    },
+    "石岡區": {
+      "medical_center": 0,
+      "regional_hospital": 0,
+      "district_hospital": 1,
+      "elementary_school": 2,
+      "junior_high_school": 1,
+      "senior_high_school": 0
+    },
+    "東勢區": {
+      "medical_center": 0,
+      "regional_hospital": 0,
+      "district_hospital": 1,
+      "elementary_school": 10,
+      "junior_high_school": 3,
+      "senior_high_school": 2
+    },
+    "和平區": {
+      "medical_center": 0,
+      "regional_hospital": 0,
+      "district_hospital": 0,
+      "elementary_school": 8,
+      "junior_high_school": 2,
+      "senior_high_school": 0
+    },
+    "新社區": {
+      "medical_center": 0,
+      "regional_hospital": 0,
+      "district_hospital": 0,
+      "elementary_school": 8,
+      "junior_high_school": 0,
+      "senior_high_school": 1
+    },
+    "潭子區": {
+      "medical_center": 0,
+      "regional_hospital": 1,
+      "district_hospital": 0,
+      "elementary_school": 7,
+      "junior_high_school": 2,
+      "senior_high_school": 4
+    },
+    "大雅區": {
+      "medical_center": 0,
+      "regional_hospital": 0,
+      "district_hospital": 1,
+      "elementary_school": 8,
+      "junior_high_school": 2,
+      "senior_high_school": 1
+    },
+    "神岡區": {
+      "medical_center": 0,
+      "regional_hospital": 0,
+      "district_hospital": 0,
+      "elementary_school": 5,
+      "junior_high_school": 1,
+      "senior_high_school": 1
+    },
+    "大肚區": {
+      "medical_center": 0,
+      "regional_hospital": 0,
+      "district_hospital": 0,
+      "elementary_school": 7,
+      "junior_high_school": 1,
+      "senior_high_school": 0
+    },
+    "沙鹿區": {
+      "medical_center": 0,
+      "regional_hospital": 1,
+      "district_hospital": 0,
+      "elementary_school": 8,
+      "junior_high_school": 4,
+      "senior_high_school": 1
+    },
+    "龍井區": {
+      "medical_center": 0,
+      "regional_hospital": 0,
+      "district_hospital": 0,
+      "elementary_school": 7,
+      "junior_high_school": 2,
+      "senior_high_school": 1
+    },
+    "梧棲區": {
+      "medical_center": 0,
+      "regional_hospital": 1,
+      "district_hospital": 2,
+      "elementary_school": 7,
+      "junior_high_school": 2,
+      "senior_high_school": 1
+    },
+    "清水區": {
+      "medical_center": 0,
+      "regional_hospital": 0,
+      "district_hospital": 2,
+      "elementary_school": 11,
+      "junior_high_school": 3,
+      "senior_high_school": 2
+    },
+    "大甲區": {
+      "medical_center": 0,
+      "regional_hospital": 1,
+      "district_hospital": 2,
+      "elementary_school": 10,
+      "junior_high_school": 3,
+      "senior_high_school": 3
+    },
+    "外埔區": {
+      "medical_center": 0,
+      "regional_hospital": 0,
+      "district_hospital": 0,
+      "elementary_school": 5,
+      "junior_high_school": 1,
+      "senior_high_school": 0
+    },
+    "大安區": {
+      "medical_center": 0,
+      "regional_hospital": 0,
+      "district_hospital": 0,
+      "elementary_school": 4,
+      "junior_high_school": 1,
+      "senior_high_school": 0
+    }
+  }
+}
